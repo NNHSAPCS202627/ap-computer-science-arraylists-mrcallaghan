@@ -3,14 +3,16 @@ import java.util.ArrayList;
 /**
  * Class notes on ArrayLists.
  *
- * @author 
- * @version 
+ * @author mrcallaghan
+ * @version 30nov2026
  */
 public class ArrayListNotes
 {
     public static void main(String[] args)
     {
-        
+        ArrayList<Double> myList;
+        myList = ArrayListNotes.createRandomDoubleList(10, 20);
+        System.out.println(myList);
     }
     
     /**
@@ -25,7 +27,25 @@ public class ArrayListNotes
      */
     public static ArrayList<Double> createRandomDoubleList(int size, int range)
     {
-        return null;
+        /*
+         * ArrayList is a class that represents an ordered collection of elements of the same type.
+         * 
+         * The ArrayList is a Java Generic.
+         * 
+         * We have to specify the class type of the elements in the list in angle brackets.
+         * 
+         * Primitives (e.g., int, double, boolean) are not classes and cannot be specified as the type 
+         *      of an element using generics.  Instead, we can use the corresponding wrapper class (e.g., 
+         *      Double, Integer, Boolean).
+         */
+        ArrayList<Double> list = new ArrayList<Double>();
+        
+        /*
+         * ArrayList are most similar to lists in python, and much like list they have mutator methods
+         *  which provide easy access to common operations, such as add and remove.
+         */
+        
+        return list;
     }
     
     /**
