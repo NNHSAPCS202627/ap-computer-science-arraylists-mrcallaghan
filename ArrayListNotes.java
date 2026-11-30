@@ -3,8 +3,8 @@ import java.util.ArrayList;
 /**
  * Class notes on ArrayLists.
  *
- * @author 
- * @version 
+ * @author mcallaghan
+ * @version 30nov2026
  */
 public class ArrayListNotes
 {
@@ -25,6 +25,20 @@ public class ArrayListNotes
      */
     public static ArrayList<Double> createRandomDoubleList(int size, int range)
     {
+        /*
+         * ArrayList is a class that represents an ordered collection of elements of the same type.
+         * 
+         * ArrayList is a Java Generic.
+         * 
+         * We have to specify the class of the type of elements in the list in angle brackets (i.e., <> )
+         *  after every ArrayList identifier.
+         *  
+         *  Primitives (e.g., int, double, etc.) are not classes and cannot be specified as the type
+         *      of an ArrayList (or Generic).  Instead, we can use the corresponding Wrapper Class
+         *      (e.g., Integer, Double, Boolean).
+         */
+        ArrayList<Double> list = new ArrayList<Double>();
+        
         return null;
     }
     
