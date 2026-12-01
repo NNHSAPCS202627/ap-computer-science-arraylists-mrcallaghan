@@ -10,6 +10,16 @@ public class ArrayListNotes
 {
     public static void main(String[] args)
     {
+        ArrayList<Double> myList;
+        myList = ArrayListNotes.createRandomDoubleList(10, 20);
+        System.out.println(myList);
+        removeLessThanAlt(myList, 10.0);
+        System.out.println(myList);
+        
+        System.out.println("Average: " + avgList(myList));
+        
+        System.out.println(myList);
+        
         
     }
     
@@ -39,7 +49,28 @@ public class ArrayListNotes
          */
         ArrayList<Double> list = new ArrayList<Double>();
         
-        return null;
+        /*
+         * ArrayLists are most similar to lists in Python, and much like lists, ArrayLists have many
+         *      mutator methods which provide easy access to common operations, such as add or remove.
+         */
+        for(int i = 0; i < size; i++)
+        {
+            double value = Math.random() * range;
+            
+            /*
+             * The add method adds the specified object to the end of the list.
+             * 
+             * Autoboxing:
+             *      Primitive values are automatically converted to their corresponding wrapper classes.
+             *      However, type promotion does not occur.
+             *      
+             */
+            //list.add(1);  // does not compile
+            list.add(value);
+        }
+        
+        
+        return list;
     }
     
     /**
@@ -50,12 +81,37 @@ public class ArrayListNotes
      */
     public static void removeLessThan(ArrayList<Double> list, double limit)
     {
-        
+        /*
+         * The size method returns the number of elements in the list.
+         */
+        for(int i = 0; i < list.size(); i++)
+        {
+            /*
+             * The get method returns the value of the element at the specified index.
+             */
+            double value = list.get(i);
+            if(value < limit)
+            {
+                /*
+                 * The remove method removes the element at the specified index from the list. All
+                 *      subsequent elements are "shifted left".
+                 */
+                list.remove(i);
+                i--;  // shift accounts for potentially skipped items
+            
+            }
+        }
     }
     
     public static void removeLessThanAlt(ArrayList<Double> list, double limit)
     {
-        
+        for(int i = list.size() - 1; i >= 0; i--)
+        {
+            if(list.get(i) < limit)
+            {
+                list.remove(i);
+            }
+        }
     }
 
     /**
@@ -68,6 +124,42 @@ public class ArrayListNotes
     {
         double sum = 0.0;
         
-        return sum;
+        /*
+         * Enhanced for loops
+         * 
+         * Iterates over each element in a list.
+         * Similar to the "for value in..." structure in Python.
+         * The value of the loop variable is the value of each element in the arraylist; not the index.
+         * 
+         * Java will automatically "unbox" wrapper class objects (e.g., Integer, Double)
+         *      and assign to variables of primitive types (e.g., int , double).
+         *      
+         */
+        
+        for(double value : list)
+        {
+            sum += value;
+            
+            /*
+             * Limitations of Enhaved for Loops
+             * 
+             * The local variable (e.g., value) contains a copy of the value in the list.
+             * 
+             *  We cannot change the value of the elements in the list easily.
+             */
+            //value += 1;
+            
+            /*
+             * Modifying the list (e.g, add, remove) inside an enhanced for loop generates an exception.
+             */
+            //list.add(7.0);
+            
+            // We cannot easily determine the index of an element with this loop.  Use a traditional 
+            //  for loop instead.
+           
+        }
+        
+        
+        return sum / list.size();
     }
 }
